@@ -27,7 +27,11 @@ export default function Player({ start, language = "English", title, onDone }: P
   useEffect(() => {
     const ctx = cv.current!.getContext("2d")!;
     let raf = 0;
-    const font = (px: number, w = 600, mono = false) => { ctx.font = `${w} ${px}px ${mono ? "ui-monospace,Menlo,monospace" : "var(--font-geist),system-ui,-apple-system,'Segoe UI','Noto Sans Devanagari',sans-serif"}`; };
+    // Canvas can't read CSS variables (an invalid ctx.font is silently ignored -> 10px). Resolve the real families once.
+    const cs = getComputedStyle(document.body);
+    const SANS = `${cs.getPropertyValue("--font-geist").trim() || "system-ui"},system-ui,-apple-system,'Segoe UI','Noto Sans Devanagari',sans-serif`;
+    const MONO = `${cs.getPropertyValue("--font-geist-mono").trim() || "ui-monospace"},ui-monospace,Menlo,monospace`;
+    const font = (px: number, w = 600, mono = false) => { ctx.font = `${w} ${Math.round(px)}px ${mono ? MONO : SANS}`; };
     const wrap = (text: unknown, maxW: number) => {
       const out: string[] = []; let line = "";
       for (const w of String(text ?? "").split(/\s+/)) { const t = line ? line + " " + w : w; if (ctx.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t; }

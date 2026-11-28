@@ -105,8 +105,17 @@ export const ago = (t: number) => {
 };
 
 // ---------- client data helpers ----------
+// Calls that are safe to repeat get one retry after a dropped connection (flaky event Wi-Fi). Not "answer"/"push": they'd double-count.
+const RETRYABLE = new Set(["outline", "course-save", "seed-class", "remark", "quiz", "check", "cards", "profile", "memory", "voice", "check-result"]);
 export async function api<T = any>(path: string, body?: unknown): Promise<T> {
-  const r = await fetch(`/api/${path}`, body === undefined ? { cache: "no-store" } : { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  const init: RequestInit = body === undefined ? { cache: "no-store" } : { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) };
+  let r: Response;
+  try { r = await fetch(`/api/${path}`, init); }
+  catch (e) {
+    if (body !== undefined && !RETRYABLE.has(path.split("/")[0])) throw e;
+    await new Promise(res => setTimeout(res, 800));
+    r = await fetch(`/api/${path}`, init);
+  }
   const j = await r.json().catch(() => ({ error: `HTTP ${r.status}` }));
   if (!r.ok) throw new Error(j.error || `HTTP ${r.status}`);
   return j as T;

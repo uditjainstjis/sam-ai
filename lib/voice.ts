@@ -1,7 +1,7 @@
 // Sarvam AI speech: saaras:v4 STT (Indic + code-mix) and bulbul:v4-flash TTS. Key stays on the server.
 const BASE = "https://api.sarvam.ai";
 const key = () => {
-  const k = process.env.SARVAM_API_KEY;
+  const k = process.env.SARVAM_API_KEY?.trim().replace(/^["']|["']$/g, "");  // pasted keys often carry a newline or quotes
   if (!k) throw new Error("Voice needs SARVAM_API_KEY on the server");
   return k;
 };

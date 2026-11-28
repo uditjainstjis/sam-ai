@@ -26,7 +26,12 @@ lib/voice.ts: saaras:v4 STT (codemix for Hinglish), bulbul:v4-flash TTS (simran_
 ## Credits (official support article 17154008)
 Ultra = $200/mo API credits, no rollover, used before purchased credits. Claim: claude.ai Settings > Billing > "API credits" > Link organization (1 Console org). Keys from that org draw the credits (inference: incl. from Vercel).
 
+## Verified on prod in browser (2026-11-29, phone viewport for student)
+demo class -> dashboard (+54 gain, verdicts) · join YH3NMR as Arjun -> Hinglish/cricket onboarding -> pre-check 25% saved -> explainer first scene 1.4-2.0 s, Hinglish+cricket personalised -> teacher sees Arjun live + specific AI remark (they/them) -> push video -> "From Prof. Rao · 2 new" on student home.
+Fixed during it: canvas font used CSS var (invalid ctx.font -> 10px text); network-drop retry for safe calls.
+Junk in prod demo class: 2 test pushes to Arjun (one empty, one doubled note); test student Arjun; extra CS102 courses ES63V9, BSZGNK from API tests.
+
 ## Open / blocked on Udit
 1. DONE: ANTHROPIC_API_KEY (prod) + Upstash KV env.
 2. sam-ai.vercel.app is a deployment alias behind Vercel SSO (302). Public URL now: sam-ai-cyan.vercel.app. Fix needs Udit: `vercel alias rm sam-ai.vercel.app --yes && vercel domains add sam-ai.vercel.app` (alias rm was blocked for me).
-3. SARVAM_API_KEY: Udit creates at dashboard.sarvam.ai, `vercel env add SARVAM_API_KEY production`.
+3. SARVAM_API_KEY is set but Sarvam answers 403 'Invalid or missing authentication credentials' (trim didn't help) -> key value wrong/inactive. Udit to re-copy from dashboard.sarvam.ai: `vercel env rm SARVAM_API_KEY production` then add again; then `python3 -I /tmp/sam-voice.py https://sam-ai-cyan.vercel.app` (round-trip test).

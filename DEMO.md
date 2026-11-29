@@ -12,13 +12,13 @@
 - Home: the course map (locked, ready and mastered nodes) and "Up next".
 - Open *Base case*. Run the 4-question pre-check. Then **Explain**: a personalised narrated video starts in seconds, uses cricket, and is in Hinglish. (Before claiming we beat NotebookLM on speed, time it against Sam on the deployed key; that comparison isn't measured yet.)
 - **Practice**: get one wrong on purpose → "Sam noticed: missing base case". Mastery bar moves.
-- **Ask Sam → Call Sam**: talk through the doubt out loud, in Hinglish. Sarvam handles speech-to-text and the voice, and you can interrupt Sam mid-sentence.
+- **Ask Sam → Call Sam** (ONLY if the Sarvam round-trip test passes; the key returned 403 on 2026-11-29): talk through the doubt out loud, in Hinglish.
 
 **3. Teacher: what was learnt (50 s)**, back on the laptop, on the class dashboard
 - The new student appears live in the heatmap, next to the demo class (Meera passed, Aarav needs help, Kabir at risk).
 - "Where the class is stuck" lists the misconceptions. Click **Push a video on this**, and it appears on the student's phone ("From your teacher").
 - Open Aarav: the AI remark explains what he learnt, where he's stuck, how he learns best, and one action to take.
-- Close on a pre → post check gain: that's the proof of learning, not just time spent.
+- Close on the method: held-out pre → post checks per concept. The +54 tile is SEEDED demo data, so say so; don't present it as a classroom result.
 
 **Why we win (15 s):** teacher control + per-student adaptation + measurable learning. Our explainer has no render step; it plays while being written.
 

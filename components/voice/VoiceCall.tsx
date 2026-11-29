@@ -140,7 +140,7 @@ export default function VoiceCall({ studentId, conceptId, conceptName, language 
   }
 
   const label = { connecting: "Connecting…", listening: "Listening…", hearing: "Go on, I'm listening", thinking: "Thinking…", speaking: "Sam is speaking · talk to interrupt", error: "Can't start the call" }[phase];
-  const tone = phase === "speaking" ? "#a196ff" : phase === "thinking" ? "#6cc8ff" : "#c8f25a";
+  const tone = phase === "speaking" ? "var(--color-violet)" : phase === "thinking" ? "var(--color-sky)" : "var(--color-lime)";
   const scale = 1 + Math.min(0.35, level * (phase === "speaking" ? 2 : 5));
 
   return (
@@ -155,7 +155,7 @@ export default function VoiceCall({ studentId, conceptId, conceptName, language 
           <div className="relative grid size-56 place-items-center">
             <motion.div className="absolute inset-0 rounded-full" animate={{ scale, opacity: phase === "thinking" ? [0.35, 0.7, 0.35] : 0.55 }}
               transition={phase === "thinking" ? { repeat: Infinity, duration: 1.4 } : { type: "spring", stiffness: 300, damping: 20 }}
-              style={{ background: `radial-gradient(closest-side, ${tone}66, transparent)` }} />
+              style={{ background: `radial-gradient(closest-side, color-mix(in oklab, ${tone} 40%, transparent), transparent)` }} />
             <div className="relative grid size-28 place-items-center rounded-full border border-white/10 bg-ink-1 shadow-[0_0_80px_-10px_rgba(161,150,255,.5)]">
               <img src="/sam-mark.png" alt="" className="size-14 rounded-[22%]" />
             </div>

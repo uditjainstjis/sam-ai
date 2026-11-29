@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useRouter } from "next/navigation";
 import { Fragment, useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
-import { Logo, api, local } from "@/components/ui";
+import { Logo, ThemeToggle, api, local } from "@/components/ui";
 import type { Status } from "@/lib/mastery";
 import type { ConceptState, Course, Push, Student } from "@/lib/types";
 
@@ -45,6 +45,7 @@ export function TopBar({ sid, title }: { sid: string; title?: string }) {
       <div className="mx-auto flex h-14 max-w-5xl items-center gap-3 px-4">
         <Logo href={`/learn/${sid}`} />
         {title && <><span className="h-5 w-px shrink-0 bg-line" /><span className="min-w-0 truncate text-sm text-mute">{title}</span></>}
+        <ThemeToggle className="ml-auto" />
       </div>
     </header>
   );
@@ -95,7 +96,7 @@ export function Thinking({ lines, children }: { lines: string[]; children?: Reac
   );
 }
 
-const CONFETTI = ["#c8f25a", "#a196ff", "#6cc8ff", "#f5c451", "#ff7a59"];
+const CONFETTI = ["var(--color-lime)", "var(--color-violet)", "var(--color-sky)", "var(--color-gold)", "var(--color-coral)"];
 /** Confetti-like burst from the centre of the nearest positioned parent. Re-mount (change key) to fire again. */
 export function Burst({ n = 30, spread = 1 }: { n?: number; spread?: number }) {
   const parts = useMemo(() => Array.from({ length: n }, (_, i) => {

@@ -196,7 +196,7 @@ function Stats({ data, filter, setFilter }: { data: ClassData; filter: Verdict |
           <span className="text-sm text-mute">points, before → after</span>
         </p>
         <div className="mt-5 space-y-2.5">
-          {[["Before Sam", pre, "#5a6075"], ["After mastery", post, "#c8f25a"]].map(([l, v, c]) => (
+          {[["Before Sam", pre, "var(--color-faint)"], ["After mastery", post, "var(--color-lime)"]].map(([l, v, c]) => (
             <div key={l as string} className="flex items-center gap-3 text-xs">
               <span className="w-24 shrink-0 text-mute">{l}</span>
               <div className="h-2 flex-1 overflow-hidden rounded-full bg-ink-3">

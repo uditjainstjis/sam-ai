@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState, type ReactNode } from "react";
-import { Button, Logo, api, local } from "@/components/ui";
+import { Button, Logo, ThemeToggle, api, local } from "@/components/ui";
 import { Arrow } from "@/components/learn/kit";
 import type { LearnerProfile, Student } from "@/lib/types";
 
@@ -18,8 +18,8 @@ const LANGS: { v: LearnerProfile["language"]; sample: string }[] = [
 const STYLES: { v: LearnerProfile["style"]; title: string; preview: ReactNode }[] = [
   { v: "visual", title: "Show me", preview: (
     <svg viewBox="0 0 120 44" className="h-11 w-full" aria-hidden>
-      {[0, 1, 2].map(i => <rect key={i} x={8 + i * 38} y="12" width="26" height="20" rx="5" fill="none" stroke="#6cc8ff" strokeWidth="2" />)}
-      <path d="M34 22h12M72 22h12" stroke="#c8f25a" strokeWidth="2" strokeLinecap="round" /><path d="M43 18l4 4-4 4M81 18l4 4-4 4" stroke="#c8f25a" strokeWidth="2" fill="none" strokeLinecap="round" />
+      {[0, 1, 2].map(i => <rect key={i} x={8 + i * 38} y="12" width="26" height="20" rx="5" fill="none" stroke="var(--color-sky)" strokeWidth="2" />)}
+      <path d="M34 22h12M72 22h12" stroke="var(--color-lime)" strokeWidth="2" strokeLinecap="round" /><path d="M43 18l4 4-4 4M81 18l4 4-4 4" stroke="var(--color-lime)" strokeWidth="2" fill="none" strokeLinecap="round" />
     </svg>) },
   { v: "examples", title: "Give me examples", preview: (
     <pre className="h-11 overflow-hidden font-mono text-[10px] leading-[14px] text-chalk/80"><span className="text-violet">s</span> = [1, 2]{"\n"}s.append(<span className="text-lime">3</span>){"\n"}<span className="text-faint"># [1, 2, 3]</span></pre>) },
@@ -94,7 +94,7 @@ function Join() {
       <div className="pointer-events-none absolute -top-40 left-1/2 h-96 w-[42rem] max-w-[140vw] -translate-x-1/2 rounded-full bg-violet/15 blur-3xl" aria-hidden />
       <header className="relative mx-auto flex h-16 max-w-xl items-center justify-between px-4">
         <Logo />
-        {step > 0 && <Dots step={step} />}
+        <div className="flex items-center gap-2">{step > 0 && <Dots step={step} />}<ThemeToggle /></div>
       </header>
 
       <main className="relative mx-auto max-w-xl px-4 pb-16 pt-6 sm:pt-12">
@@ -213,7 +213,7 @@ function Join() {
 function Dots({ step }: { step: number }) {
   return (
     <div className="flex items-center gap-1.5" aria-label={`Question ${step} of 4`}>
-      {[1, 2, 3, 4].map(i => <motion.span key={i} className="h-1.5 rounded-full" animate={{ width: i === step ? 22 : 6, backgroundColor: i <= step ? "#c8f25a" : "#252a3a" }} transition={{ duration: 0.3, ease: EASE }} />)}
+      {[1, 2, 3, 4].map(i => <motion.span key={i} className="h-1.5 rounded-full" animate={{ width: i === step ? 22 : 6, backgroundColor: i <= step ? "var(--color-lime)" : "var(--color-line)" }} transition={{ duration: 0.3, ease: EASE }} />)}
     </div>
   );
 }

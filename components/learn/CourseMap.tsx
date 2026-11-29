@@ -36,8 +36,8 @@ export function CourseMap({ sid, course, concepts, nextId }: { sid: string; cour
                   const done = concepts[m.concepts[i].id]?.status === "mastered";
                   return (
                     <g key={i}>
-                      <path d={seg(i)} fill="none" stroke="#252a3a" strokeWidth={3} strokeDasharray="2 7" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-                      {done && <motion.path d={seg(i)} fill="none" stroke="#c8f25a" strokeWidth={3} strokeLinecap="round" vectorEffect="non-scaling-stroke"
+                      <path d={seg(i)} fill="none" stroke="var(--color-line)" strokeWidth={3} strokeDasharray="2 7" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+                      {done && <motion.path d={seg(i)} fill="none" stroke="var(--color-lime)" strokeWidth={3} strokeLinecap="round" vectorEffect="non-scaling-stroke"
                         initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.2 + i * 0.1 }} />}
                     </g>
                   );

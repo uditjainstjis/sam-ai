@@ -20,7 +20,25 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Themes: dark is the default; light applies when the OS asks for it (Auto) or the user picks it.
+   Accents get deeper in light so text on paper keeps >= 4.5:1, and `text-ink-0` on an accent fill stays readable. */
 :root { color-scheme: dark; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --color-ink-0: #f6f5f1; --color-ink-1: #fdfcfa; --color-ink-2: #efede7; --color-ink-3: #e4e1d8;
+    --color-line: #d9d5ca; --color-chalk: #16181f; --color-mute: #565b6b; --color-faint: #7d8292;
+    --color-lime: #3f6e0a; --color-violet: #5646d1; --color-coral: #c2410c; --color-sky: #0b6aa3; --color-gold: #946200;
+  }
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-ink-0: #f6f5f1; --color-ink-1: #fdfcfa; --color-ink-2: #efede7; --color-ink-3: #e4e1d8;
+  --color-line: #d9d5ca; --color-chalk: #16181f; --color-mute: #565b6b; --color-faint: #7d8292;
+  --color-lime: #3f6e0a; --color-violet: #5646d1; --color-coral: #c2410c; --color-sky: #0b6aa3; --color-gold: #946200;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .card { box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 12px 32px -20px rgba(20,22,31,.25); } }
+:root[data-theme="light"] .card { box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 12px 32px -20px rgba(20,22,31,.25); }
 html, body { background: var(--color-ink-0); color: var(--color-chalk); }
 body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; font-feature-settings: "ss01", "cv11"; }
 ::selection { background: color-mix(in oklab, var(--color-lime) 35%, transparent); }

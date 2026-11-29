@@ -237,7 +237,7 @@ export default function Player({ start, language = "English", title, onDone }: P
         <canvas ref={cv} width={W} height={H} className="block size-full" />
         <iframe ref={svgf} sandbox="" title="diagram" className="absolute left-0 top-0 hidden h-[83.3%] w-full border-0" />
         {(phase === "idle" || phase === "error") && (
-          <button onClick={play} className="focus-ring group absolute inset-0 grid place-items-center bg-ink-0/40 backdrop-blur-[2px]">
+          <button onClick={play} className="focus-ring group absolute inset-0 grid place-items-center bg-black/45 backdrop-blur-[2px]">
             <span className="flex items-center gap-3 rounded-full bg-lime px-6 py-3 text-[15px] font-semibold text-ink-0 shadow-[0_10px_40px_-10px_rgba(200,242,90,.7)] transition-transform group-hover:scale-105">
               <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden><path d="M3 1.8v12.4L14 8z" fill="currentColor" /></svg>
               {phase === "error" ? "Try again" : "Play my explainer"}

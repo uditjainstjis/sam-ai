@@ -2,7 +2,7 @@
 // Small shared pieces for the teacher side: response types, top bar, icons, toast, step list, AI progress.
 import { AnimatePresence, motion } from "motion/react";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { Logo, Spinner } from "@/components/ui";
+import { Logo, Spinner, ThemeToggle } from "@/components/ui";
 import type { ConceptState, Course, LearnEvent, LearnerProfile, Module, Push, Student } from "@/lib/types";
 import type { Status } from "@/lib/mastery";
 import type { Verdict } from "@/lib/verdict";
@@ -26,7 +26,7 @@ export function TopBar({ children }: { children?: ReactNode }) {
       <div className="mx-auto flex h-14 max-w-7xl items-center gap-3 px-4 sm:px-6">
         <Logo href="/teacher" />
         <span className="rounded-md border border-line px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-wider text-mute">Teacher</span>
-        <div className="ml-auto flex min-w-0 items-center gap-2">{children}</div>
+        <div className="ml-auto flex min-w-0 items-center gap-2">{children}<ThemeToggle /></div>
       </div>
     </header>
   );

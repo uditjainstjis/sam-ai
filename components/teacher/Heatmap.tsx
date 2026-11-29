@@ -53,8 +53,8 @@ export function Heatmap({ modules, students, onOpen }: { modules: Module[]; stud
                           width: CELL, height: CELL,
                           background: live ? masteryColor(cs.mastery, cs.attempts) : undefined,
                           backgroundImage: live ? undefined : cs?.status === "locked"
-                            ? "repeating-linear-gradient(135deg, #1d2130 0 3px, transparent 3px 6px)" : "linear-gradient(#151821,#151821)",
-                          boxShadow: live ? undefined : "inset 0 0 0 1px #252a3a",
+                            ? "repeating-linear-gradient(135deg, var(--color-ink-3) 0 3px, transparent 3px 6px)" : "linear-gradient(var(--color-ink-2),var(--color-ink-2))",
+                          boxShadow: live ? undefined : "inset 0 0 0 1px var(--color-line)",
                         }}>
                         {!!cs?.misconceptions.length &&<span className="absolute right-0.5 top-0.5 size-1.5 rounded-full bg-ink-0 ring-1 ring-coral" />}
                       </span>
@@ -69,10 +69,10 @@ export function Heatmap({ modules, students, onOpen }: { modules: Module[]; stud
       </div>
 
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-faint">
-        {[["#ff7a59", "< 30%"], ["#f5c451", "30–50%"], ["#6cc8ff", "50–70%"], ["#c8f25a", "≥ 70%"]].map(([c, l]) => (
+        {[["var(--color-coral)", "< 30%"], ["var(--color-gold)", "30–50%"], ["var(--color-sky)", "50–70%"], ["var(--color-lime)", "≥ 70%"]].map(([c, l]) => (
           <span key={l} className="inline-flex items-center gap-1.5"><span className="size-2.5 rounded-[3px]" style={{ background: c }} />{l}</span>
         ))}
-        <span className="inline-flex items-center gap-1.5"><span className="size-2.5 rounded-[3px]" style={{ backgroundImage: "repeating-linear-gradient(135deg,#252a3a 0 2px,transparent 2px 4px)" }} />Locked</span>
+        <span className="inline-flex items-center gap-1.5"><span className="size-2.5 rounded-[3px]" style={{ backgroundImage: "repeating-linear-gradient(135deg,var(--color-line) 0 2px,transparent 2px 4px)" }} />Locked</span>
         <span className="inline-flex items-center gap-1.5"><span className="size-1.5 rounded-full ring-1 ring-coral" />Misconception</span>
       </div>
 

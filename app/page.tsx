@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { motion } from "motion/react";
-import { Button, Logo, Mark } from "@/components/ui";
+import { Button, Logo, Mark, ThemeToggle } from "@/components/ui";
 
 const rise = { initial: { opacity: 0, y: 18 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: "-60px" }, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] as const } };
 
@@ -18,6 +18,7 @@ export default function Home() {
           <nav className="flex items-center gap-1 text-sm">
             <Link href="/join" className="focus-ring rounded-lg px-3 py-2 text-mute hover:text-chalk">Join a class</Link>
             <Link href="/teacher" className="focus-ring rounded-lg bg-ink-2 px-3 py-2 font-medium hover:bg-ink-3">For teachers</Link>
+            <ThemeToggle />
           </nav>
         </div>
       </header>
@@ -31,7 +32,7 @@ export default function Home() {
         <div className="relative mx-auto grid max-w-6xl gap-12 px-4 pb-20 pt-16 sm:px-6 grid-cols-1 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:pt-24">
           <div>
             <motion.p {...rise} className="mb-5 inline-flex items-center gap-2 rounded-full border border-line bg-ink-1 px-3 py-1 text-xs text-mute">
-              <span className="size-1.5 rounded-full bg-lime shadow-[0_0_10px_#c8f25a]" /> From Class 6 to final-year B.Tech
+              <span className="size-1.5 rounded-full bg-lime shadow-[0_0_10px_var(--color-lime)]" /> From Class 6 to final-year B.Tech
             </motion.p>
             <motion.h1 {...rise} className="text-[44px] font-semibold leading-[1.02] tracking-[-0.035em] sm:text-6xl lg:text-[68px]">
               The tutor your<br />teacher can <span className="font-serif font-normal italic text-lime">see.</span>
@@ -129,42 +130,42 @@ const SCRIPT: [string, string][] = [
 /** Hero illustration: teacher → Sam → three students, with learning flowing back. */
 function Bridge() {
   const students = [
-    { y: 70, name: "Aarav", tag: "Hinglish · cricket", m: 0.42, c: "#f5c451" },
-    { y: 200, name: "Meera", tag: "visual · diagrams", m: 0.91, c: "#c8f25a" },
-    { y: 330, name: "Kabir", tag: "step-by-step", m: 0.24, c: "#ff7a59" },
+    { y: 70, name: "Aarav", tag: "Hinglish · cricket", m: 0.42, c: "var(--color-gold)" },
+    { y: 200, name: "Meera", tag: "visual · diagrams", m: 0.91, c: "var(--color-lime)" },
+    { y: 330, name: "Kabir", tag: "step-by-step", m: 0.24, c: "var(--color-coral)" },
   ];
   return (
     <div className="card relative aspect-[5/4] w-full overflow-hidden p-0">
       <svg viewBox="0 0 520 420" className="absolute inset-0 size-full">
         <defs>
-          <radialGradient id="orb"><stop offset="0" stopColor="#a196ff" stopOpacity=".55" /><stop offset="1" stopColor="#a196ff" stopOpacity="0" /></radialGradient>
-          <linearGradient id="wire" x1="0" x2="1"><stop offset="0" stopColor="#6cc8ff" stopOpacity=".5" /><stop offset="1" stopColor="#c8f25a" stopOpacity=".5" /></linearGradient>
+          <radialGradient id="orb"><stop offset="0" stopColor="var(--color-violet)" stopOpacity=".55" /><stop offset="1" stopColor="var(--color-violet)" stopOpacity="0" /></radialGradient>
+          <linearGradient id="wire" x1="0" x2="1"><stop offset="0" stopColor="var(--color-sky)" stopOpacity=".5" /><stop offset="1" stopColor="var(--color-lime)" stopOpacity=".5" /></linearGradient>
         </defs>
         {/* teacher card */}
         <g transform="translate(22 150)">
-          <rect width="120" height="120" rx="16" fill="#151821" stroke="#252a3a" />
-          <text x="14" y="26" fill="#8a8fa3" fontSize="10" fontFamily="var(--font-geist-mono)">TEACHER</text>
-          <text x="14" y="46" fill="#f2f0ea" fontSize="13" fontWeight="600">CS102 · DSA</text>
-          {[62, 76, 90, 104].map((y, i) => <rect key={y} x="14" y={y} width={[78, 64, 86, 52][i]} height="5" rx="2.5" fill="#252a3a" />)}
+          <rect width="120" height="120" rx="16" fill="var(--color-ink-2)" stroke="var(--color-line)" />
+          <text x="14" y="26" fill="var(--color-mute)" fontSize="10" fontFamily="var(--font-geist-mono)">TEACHER</text>
+          <text x="14" y="46" fill="var(--color-chalk)" fontSize="13" fontWeight="600">CS102 · DSA</text>
+          {[62, 76, 90, 104].map((y, i) => <rect key={y} x="14" y={y} width={[78, 64, 86, 52][i]} height="5" rx="2.5" fill="var(--color-line)" />)}
         </g>
         <path d="M142 210 C 190 210, 200 210, 236 210" stroke="url(#wire)" strokeWidth="2" fill="none" strokeDasharray="4 6" />
         {/* Sam orb */}
         <circle cx="270" cy="210" r="90" fill="url(#orb)"><animate attributeName="r" values="80;95;80" dur="4s" repeatCount="indefinite" /></circle>
-        <circle cx="270" cy="210" r="34" fill="#0e1016" stroke="#a196ff" strokeOpacity=".6" />
-        <path d="M270 192l3.6 8.8 8.8 3.6-8.8 3.6-3.6 8.8-3.6-8.8-8.8-3.6 8.8-3.6z" fill="#c8f25a"><animateTransform attributeName="transform" type="rotate" from="0 270 210" to="360 270 210" dur="16s" repeatCount="indefinite" /></path>
-        <text x="270" y="268" fill="#a196ff" fontSize="11" textAnchor="middle" fontFamily="var(--font-geist-mono)">SAM</text>
+        <circle cx="270" cy="210" r="34" fill="var(--color-ink-1)" stroke="var(--color-violet)" strokeOpacity=".6" />
+        <path d="M270 192l3.6 8.8 8.8 3.6-8.8 3.6-3.6 8.8-3.6-8.8-8.8-3.6 8.8-3.6z" fill="var(--color-lime)"><animateTransform attributeName="transform" type="rotate" from="0 270 210" to="360 270 210" dur="16s" repeatCount="indefinite" /></path>
+        <text x="270" y="268" fill="var(--color-violet)" fontSize="11" textAnchor="middle" fontFamily="var(--font-geist-mono)">SAM</text>
         {students.map((s, i) => {
           const d = `M304 210 C 340 210, 340 ${s.y + 22}, 372 ${s.y + 22}`;
           return (
             <g key={s.name}>
-              <path d={d} stroke="#252a3a" strokeWidth="2" fill="none" />
-              <circle r="4" fill="#a196ff"><animateMotion dur="2.6s" begin={`${i * 0.7}s`} repeatCount="indefinite" path={d} /></circle>
+              <path d={d} stroke="var(--color-line)" strokeWidth="2" fill="none" />
+              <circle r="4" fill="var(--color-violet)"><animateMotion dur="2.6s" begin={`${i * 0.7}s`} repeatCount="indefinite" path={d} /></circle>
               <circle r="3" fill={s.c}><animateMotion dur="3.2s" begin={`${0.4 + i * 0.9}s`} repeatCount="indefinite" path={d} keyPoints="1;0" keyTimes="0;1" calcMode="linear" /></circle>
               <g transform={`translate(372 ${s.y})`}>
-                <rect width="128" height="46" rx="12" fill="#151821" stroke="#252a3a" />
-                <text x="12" y="19" fill="#f2f0ea" fontSize="12" fontWeight="600">{s.name}</text>
-                <text x="12" y="34" fill="#8a8fa3" fontSize="9.5">{s.tag}</text>
-                <rect x="88" y="14" width="28" height="4" rx="2" fill="#1d2130" />
+                <rect width="128" height="46" rx="12" fill="var(--color-ink-2)" stroke="var(--color-line)" />
+                <text x="12" y="19" fill="var(--color-chalk)" fontSize="12" fontWeight="600">{s.name}</text>
+                <text x="12" y="34" fill="var(--color-mute)" fontSize="9.5">{s.tag}</text>
+                <rect x="88" y="14" width="28" height="4" rx="2" fill="var(--color-ink-3)" />
                 <rect x="88" y="14" width={28 * s.m} height="4" rx="2" fill={s.c} />
               </g>
             </g>

@@ -1,11 +1,35 @@
 "use client";
 import Link from "next/link";
-import type { ComponentProps, ReactNode } from "react";
+import { useEffect, useState, type ComponentProps, type ReactNode } from "react";
 
 /** Sam's mark: an S of two arcs (teacher, student) with the AI spark between them. */
 export function Mark({ size = 28, className = "" }: { size?: number; className?: string }) {
   // eslint-disable-next-line @next/next/no-img-element
   return <img src="/sam-mark.png" width={size} height={size} alt="" aria-hidden className={`rounded-[22%] ring-1 ring-white/10 ${className}`} />;
+}
+
+/** Auto (follows the device) → Light → Dark. Stored per browser; app/layout.tsx applies it before first paint. */
+const THEMES = ["auto", "light", "dark"] as const;
+type Theme = (typeof THEMES)[number];
+export function ThemeToggle({ className = "" }: { className?: string }) {
+  const [t, setT] = useState<Theme>("auto");
+  useEffect(() => { const v = local.get("sam:theme"); if (v === "light" || v === "dark") setT(v); }, []);
+  function next() {
+    const n = THEMES[(THEMES.indexOf(t) + 1) % 3];
+    setT(n); local.set("sam:theme", n);
+    if (n === "auto") delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = n;
+  }
+  const label = { auto: "Theme: auto (follows your device)", light: "Theme: light", dark: "Theme: dark" }[t];
+  return (
+    <button onClick={next} aria-label={label} title={label}
+      className={`focus-ring inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-mute transition-colors hover:bg-ink-2 hover:text-chalk ${className}`}>
+      <svg viewBox="0 0 24 24" className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
+        {t === "light" ? <><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></>
+          : t === "dark" ? <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" />
+          : <><circle cx="12" cy="12" r="8" /><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none" /></>}
+      </svg>
+    </button>
+  );
 }
 
 export function Logo({ href = "/" }: { href?: string }) {
@@ -56,19 +80,19 @@ export function VerdictChip({ v }: { v: keyof typeof VERDICT }) {
 
 /** Mastery colour scale used everywhere (heatmap, bars, map nodes). */
 export function masteryColor(m: number | undefined, attempts = 0) {
-  if (!attempts && !m) return "#1d2130";
-  if (m! >= 0.7) return "#c8f25a";
-  if (m! >= 0.5) return "#6cc8ff";
-  if (m! >= 0.3) return "#f5c451";
-  return "#ff7a59";
+  if (!attempts && !m) return "var(--color-ink-3)";
+  if (m! >= 0.7) return "var(--color-lime)";
+  if (m! >= 0.5) return "var(--color-sky)";
+  if (m! >= 0.3) return "var(--color-gold)";
+  return "var(--color-coral)";
 }
 
-export function Ring({ value, size = 120, stroke = 10, children, color = "#c8f25a" }: { value: number; size?: number; stroke?: number; children?: ReactNode; color?: string }) {
+export function Ring({ value, size = 120, stroke = 10, children, color = "var(--color-lime)" }: { value: number; size?: number; stroke?: number; children?: ReactNode; color?: string }) {
   const r = (size - stroke) / 2, c = 2 * Math.PI * r;
   return (
     <div className="relative grid place-items-center" style={{ width: size, height: size }}>
       <svg width={size} height={size} className="-rotate-90">
-        <circle cx={size / 2} cy={size / 2} r={r} stroke="#1d2130" strokeWidth={stroke} fill="none" />
+        <circle cx={size / 2} cy={size / 2} r={r} stroke="var(--color-ink-3)" strokeWidth={stroke} fill="none" />
         <circle cx={size / 2} cy={size / 2} r={r} stroke={color} strokeWidth={stroke} fill="none" strokeLinecap="round"
           strokeDasharray={c} strokeDashoffset={c * (1 - Math.max(0, Math.min(1, value)))} style={{ transition: "stroke-dashoffset 1s var(--ease-out-expo)" }} />
       </svg>

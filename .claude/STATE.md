@@ -34,4 +34,4 @@ Junk in prod demo class: 2 test pushes to Arjun (one empty, one doubled note); t
 ## Open / blocked on Udit
 1. DONE: ANTHROPIC_API_KEY (prod) + Upstash KV env.
 2. DONE 2026-11-29: sam-ai.vercel.app is PUBLIC. It's an alias (Vercel: name 'assigned to another project', can't be a project domain) + SSO protection disabled on project (Udit approved). After every deploy (incl. GitHub auto-deploys) run `scripts/deploy.sh alias`. Never `vercel alias rm` it — that took the site down once.
-3. SARVAM_API_KEY is set but Sarvam answers 403 'Invalid or missing authentication credentials' (trim didn't help) -> key value wrong/inactive. Udit to re-copy from dashboard.sarvam.ai: `vercel env rm SARVAM_API_KEY production` then add again; then `python3 -I /tmp/sam-voice.py https://sam-ai-cyan.vercel.app` (round-trip test).
+3. DONE 2026-11-29: Sarvam voice WORKS on prod (new key). Round trip: TTS 2.3-4.1 s/sentence, STT 2.0-3.9 s; Chrome webm needed MIME codec suffix stripped (lib/voice.ts). Player restarts scene clock when narration starts. Live mic call in a browser not yet exercised by a human.

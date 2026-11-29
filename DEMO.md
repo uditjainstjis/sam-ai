@@ -12,7 +12,7 @@
 - Home: the course map (locked, ready and mastered nodes) and "Up next".
 - Open *Base case*. Run the 4-question pre-check. Then **Explain**: a personalised narrated video starts in seconds, uses cricket, and is in Hinglish. (Before claiming we beat NotebookLM on speed, time it against Sam on the deployed key; that comparison isn't measured yet.)
 - **Practice**: get one wrong on purpose → "Sam noticed: missing base case". Mastery bar moves.
-- **Ask Sam → Call Sam** (ONLY if the Sarvam round-trip test passes; the key returned 403 on 2026-11-29): talk through the doubt out loud, in Hinglish.
+- **Ask Sam → Call Sam** (Sarvam round-trip verified on prod 2026-11-29; each reply sentence takes ~2-4 s to voice): talk through the doubt out loud, in Hinglish.
 
 **3. Teacher: what was learnt (50 s)**, back on the laptop, on the class dashboard
 - The new student appears live in the heatmap, next to the demo class (Meera passed, Aarav needs help, Kabir at risk).

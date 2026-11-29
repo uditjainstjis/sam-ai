@@ -18,8 +18,11 @@ const VOICE: Record<Lang, { speaker: string; language_code: string }> = {
 export const voiceEnabled = () => !!process.env.SARVAM_API_KEY;
 
 export async function stt(file: Blob, lang: Lang) {
+  // Sarvam matches the MIME exactly: Chrome's "audio/webm;codecs=opus" is rejected, "audio/webm" is fine.
+  const type = (file.type || "audio/webm").split(";")[0].trim();
+  const ext = type.includes("mp4") ? "m4a" : type.includes("ogg") ? "ogg" : type.includes("mpeg") ? "mp3" : type.includes("wav") ? "wav" : "webm";
   const fd = new FormData();
-  fd.append("file", file, "speech.webm");
+  fd.append("file", new Blob([await file.arrayBuffer()], { type }), `speech.${ext}`);
   fd.append("model", "saaras:v4");
   fd.append("mode", lang === "Hinglish" ? "codemix" : "transcribe");
   const r = await fetch(`${BASE}/speech-to-text`, { method: "POST", headers: { "api-subscription-key": key() }, body: fd });

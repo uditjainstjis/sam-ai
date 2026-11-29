@@ -286,3 +286,26 @@ teacher can upload the course structure to the portal and AI knows what is requi
   >   - `components/learn/`: `kit.tsx` (shared data hook, top bar, loading state, confetti, markdown and code-in-question rendering, icons), `Question.tsx`, `Practice.tsx`, `Check.tsx`, `AskSam.tsx`, `Flashcards.tsx`, `CourseMap.tsx`, `CallSam.tsx`
   > </agent-message>
 
+- [2026-11-29 05:23]
+  > <bash-input>cd ~/Desktop/sam-ai && vercel env add SARVAM_API_KEY production</bash-input><bash-stdout>uditjain at wiz in ~/Desktop/sam-ai on main                                    cd ~/Desktop/sam-ai &amp;&amp; vercel env add SARVAM_API_KEY productionn
+  > Vercel CLI 54.14.0 (Node.js 26.5.0)
+  > &gt; Sensitive values cannot be retrieved later from the dashboard or CLI.
+  > ? Is the value a sensitive secret? (Y/n)
+  > [The user typed into the terminal pane (tab 0) while this command was running, so output after that point is not included; it may still be running there, or they may have stopped it. Use read_terminal with tab_id "0" to check on it.]</bash-stdout><bash-stderr></bash-stderr>
+
+- [2026-11-29 05:23]
+  > <bash-input>cd ~/Desktop/sam-ai && vercel alias rm sam-ai.vercel.app --yes && vercel domains add sam-ai.vercel.app</bash-input><bash-stdout>Vercel CLI 54.14.0 (Node.js 26.5.0)
+  > &gt; Success! Alias sam-ai.vercel.app removed [387ms]
+  > Vercel CLI 54.14.0 (Node.js 26.5.0)
+  > Error: Cannot add sam-ai.vercel.app since it's already assigned to another project. (400)
+  > 
+  > uditjain at wiz in ~/Desktop/sam-ai on main</bash-stdout><bash-stderr></bash-stderr>
+
+- [2026-11-29 05:36]
+  > some time back when u were working https://sam-ai.vercel.app/ was opening fine now u cahnged domain
+  > 
+  > maybe this command did cd ~/Desktop/sam-ai && vercel alias rm sam-ai.vercel.app --yes && vercel domains add sam-ai.vercel.app, prolly this shall be with us assigned somewhere if we can get that only cd ~/Desktop/sam-ai && vercel alias rm sam-ai.vercel.app --yes && vercel domains add sam-ai.vercel.app
+
+- [2026-11-29 05:38]
+  > Yes, make it public
+

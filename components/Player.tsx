@@ -180,6 +180,8 @@ export default function Player({ start, language = "English", title, onDone }: P
       const a = new Audio(url); S.audio = a;
       a.onloadedmetadata = () => { if (isFinite(a.duration)) S.est = Math.max(S.est, a.duration + 0.4); };
       a.onended = a.onerror = () => { S.spoke = true; };
+      // Sarvam clips arrive 2-4 s after the scene: restart the scene clock when the voice starts, so visuals and captions stay in sync.
+      a.onplay = () => { if (S.idx === my) S.t0 = performance.now(); };
       a.play().catch(() => webSpeech(s));
     });
   }

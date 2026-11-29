@@ -309,3 +309,81 @@ teacher can upload the course structure to the portal and AI knows what is requi
 - [2026-11-29 05:38]
   > Yes, make it public
 
+- [2026-11-29 05:43]
+  > write problem statement for submitting
+
+- [2026-11-29 05:45]
+  > under 6lines
+
+- [2026-11-29 05:46]
+  > lesser
+
+- [2026-11-29 05:46]
+  > lil more detailed
+
+- [2026-11-29 08:43]
+  > 
+  > 
+  > <pasted_content id="f6bf">
+  > * Page 1 - Problem - The probem should be very clear , this is the probem we have gonna solve , The user that facing this problem
+  > * Page 2 - Evidence - Actual survery report , actual article , news artical and news cutouts and forbes magazines and all of this things. So they can have the evidence this people is facing the pronblem and this people have measured it . So the judge can visualize whetever the person is saying this that is hte actual pronlem.
+  > * Page 3 - Cost of that problem - This much big is the problem and this is the amount of time , money that the user is putting in this.
+  > * Page 4 - The solution - Keep you web page in that page and most improtant the clear description what we have built.
+  > * Page 5 - Before and after the solution - Ex the problem it was taking 12 hours and now it is taking 2-3 hours. It can have with time , money and effects.
+  > 
+  > Optional - Now we can show to them our articituer and how we built - Basically the tech stack slide
+  > 
+  > * Team - show our team and our experience and tell why we are best person to solve this problem.
+  > </pasted_content id="f6bf">
+
+- [2026-11-29 08:52]
+  > <task-notification>
+  > <task-id>bjc606qza</task-id>
+  > <tool-use-id>toolu_019T1EEzLpnS5iAXv4cbotU9</tool-use-id>
+  > <output-file>/private/tmp/claude-501/-Users-uditjain-Desktop-sam-ai/6c0445f0-bc01-4d1d-ad23-78b94c721e48/tasks/bjc606qza.output</output-file>
+  > <status>failed</status>
+  > <summary>Background command "Serve the deck preview locally" failed with exit code 143</summary>
+  > </task-notification>
+
+- [2026-11-29 08:53]
+  > open this pdf in finder
+
+- [2026-11-29 08:56]
+  > give content in text form quick
+
+- [2026-11-29 09:23]
+  > sarvam thing ain't working
+  > 
+  > Sarvam STT 400: Invalid file type: audio/webm;codecs=opus. Only ['audio/mpeg', 'audio/mp3', 'audio/mpeg3', 'audio/x-mpeg-3', 'audio/x-mp3', 'audio/wav', 'audio/x-wav', 'audio/wave', 'audio/pcm_s16le', 'audio/l16', 'audio/raw', 'application/octet-stream', 'audio/aac', 'audio/x-aac', 'audio/aiff', 'audio/x-aiff', 'audio/ogg', 'audio/opus', 'audio/flac', 'audio/x-flac', 'audio/mp4', 'audio/x-m4a', 'audio/amr', 'audio/x-ms-wma', 'audio/webm', 'video/webm'] are allowed.
+
+- [2026-11-29 09:25]
+  > <bash-input>cd ~/Desktop/sam-ai && vercel env rm SARVAM_API_KEY production --yes</bash-input><bash-stdout>uditjain at wiz in ~/Desktop/sam-ai on main                                              cd ~/Desktop/sam-ai &amp;&amp; vercel env rm SARVAM_API_KEY production --yess
+  > Vercel CLI 54.14.0 (Node.js 26.5.0)
+  > ✅  Removed Environment Variable [375ms]
+  > 
+  > uditjain at wiz in ~/Desktop/sam-ai on main</bash-stdout><bash-stderr></bash-stderr>
+
+- [2026-11-29 09:26]
+  > <bash-input>cd ~/Desktop/sam-ai && vercel env add SARVAM_API_KEY production</bash-input><bash-stdout>Vercel CLI 54.14.0 (Node.js 26.5.0)
+  > &gt; Sensitive values cannot be retrieved later from the dashboard or CLI.
+  > ? Is the value a sensitive secret? (Y/n)
+  > [The user typed into the terminal pane (tab 3) while this command was running, so output after that point is not included; it may still be running there, or they may have stopped it. Use read_terminal with tab_id "3" to check on it.]</bash-stdout><bash-stderr></bash-stderr>
+
+- [2026-11-29 09:30]
+  > give auto theme, add light theme also
+
+- [2026-11-29 11:55]
+  > alr, wud have a pitch in 10mins, what things i must be pitching, telling, some powerful things
+
+- [2026-11-29 11:58]
+  > from where ur 86% data comes from
+
+- [2026-11-29 11:58]
+  > if its 2024 survey wont tudays percentage be 97%+
+
+- [2026-11-29 12:05]
+  > i have to give website demo quickly say how i will quickko
+
+- [2026-11-29 12:07]
+  > teacher site now shows same 10 duplicates of CS course, i have dmeo in 3mins, can u fix that
+

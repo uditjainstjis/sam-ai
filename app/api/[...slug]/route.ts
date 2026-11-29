@@ -45,7 +45,7 @@ function summary(course: Course, st: Student) {
 
 const GET_ROUTES: Record<string, (p: string[], url: URL) => Promise<Response>> = {
   // ponytail: hide repeat "Try the demo class" copies — newest per title wins (list is newest-first). Data is kept.
-  async courses() { const seen = new Set<string>(); return ok((await S.listCourses()).filter(c => !seen.has(c.title) && !!seen.add(c.title)).map(c => ({ id: c.id, title: c.title, level: c.level, code: c.code, published: c.published, createdAt: c.createdAt, concepts: allConcepts(c).length }))); },
+  async courses() { const seen = new Set<string>(); return ok((await S.listCourses()).filter(c => { const k = c.title.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 12); return !seen.has(k) && !!seen.add(k); }).map(c => ({ id: c.id, title: c.title, level: c.level, code: c.code, published: c.published, createdAt: c.createdAt, concepts: allConcepts(c).length }))); },
   async course([cid]) {
     const course = await S.getCourse(cid); if (!course) return bad("not found", 404);
     const students = await S.roster(cid);
